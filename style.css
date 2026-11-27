@@ -367,18 +367,19 @@ nav {
   .languages {
     display: flex;
     flex-direction: row;
+    justify-content: center;
     margin: 1svh 0 1svh 0;
-    width: 75%;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: .5vw;
 
     span {
-      margin-right: 1svw;
       padding: 0.2rem;
       font-size: 1rem;
       background-color: rgba(17, 148, 235, 0.289);
 
       border-radius: 0.6rem;
       border: 2px solid rgb(25, 25, 125);
-      max-width: 15vw;
     }
   }
 
