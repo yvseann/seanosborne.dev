@@ -311,7 +311,6 @@ nav {
 
 #featuredProjects {
   display: flex;
-  width: 75svw;
   flex-direction: column;
   flex-wrap: wrap;
 
@@ -322,7 +321,7 @@ nav {
 
   article {
     display: flex;
-    width: 60vw;
+    width: 65vw;
     padding: 1vh 0vw 1vh 0vw;
     background-color: #0c065357;
     border: thin solid white;
@@ -390,19 +389,48 @@ nav {
   }
 }
 
+
+
+
+
+#doc {
+  width: 100vw;
+  height: 100vh;
+  margin-top: 1vh;
+}
+
 @media only screen and (max-width: 650px) {
-  #introduction > * {
-    width: 75vw;
-  }
 
   nav {
     width: 65vw;
   }
+
+  #introduction > * {
+    width: 75vw;
+  }
+
+  .infoText {
+    width: 70svw;
+  }
+
+  #featuredProjects article {
+    width: 70svw;
+  }
+
+
 }
 
 @media only screen and (max-width: 500px) {
   nav {
     width: 75vw;
+  }
+
+  .infoText {
+    width: 75svw;
+  }
+
+  #featuredProjects article {
+    width: 75svw;
   }
 }
 
@@ -434,13 +462,12 @@ nav {
       gap: 0px;
     }
   }
-}
 
+  .infoText {
+    width: 80svw;
+  }
 
-
-
-#doc {
-  width: 100vw;
-  height: 100vh;
-  margin-top: 1vh;
+  #featuredProjects article {
+    width: 80svw;
+  }
 }
