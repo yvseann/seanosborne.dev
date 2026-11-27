@@ -1,8 +1,60 @@
-/* Reset to original sizing */
-* {
-  padding: 0;
-  margin: 0;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* CSS RESET */
+
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
   box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
 }
 
 :root {
@@ -10,19 +62,18 @@
   --body-background-colour: #121212;
 
   /* HEADER BACKGROUND BLOB SETTINGS */
-  --blob-one: #1900ffb9;
-  --blob-two: #8800ff;
-  --blob-three: #27e9ff;
-  --blob-four: #0c702a;
+  --blob-one: #1900ff67;
+  --blob-two: #8800ff62;
+  --blob-three: #27e9ff2c;
+  --blob-four: #0c702a6e;
 
   /* HEADER */
-  --header-content-width: 55vw;
+  --header-content-width: 35vw;
 
   /* HEADER H1 SETTINGS */
   --header-text-colour: white;
 
-  --header-intro-size: 4rem;
-  --header-intro-font: ;
+  --header-intro-size: 3.5rem;
 
   /* H1 GRADIENT TEXT SETTINGS */
   --text-gradient-direction: to bottom right;
@@ -30,11 +81,11 @@
   --text-gradient-coloursecond: rgb(0, 191, 255);
 
   /* HEADER PARAGRAPH SETTINGS */
-  --header-paragraph-size: 1.5rem;
+  --header-paragraph-size: 1.4rem;
 
   /* HEADER SMALLTEXT SETTINGS */
-  --header-smalltext-size: 1.1rem;
-  --header-smalltext-colour: grey;
+  --header-smalltext-size: .9rem;
+  --header-smalltext-colour: rgb(212, 212, 212);
 }
 
 /* Body settings */
@@ -45,7 +96,7 @@ body {
 
 /*  Set header background */
 
-header {
+#intro {
   display: block;
   width: 100%;
   color: var(--header-text-colour);
@@ -145,6 +196,7 @@ nav {
   }
 
   h1 {
+    font-family: 'Poppins', sans-serif;
     font-size: var(--header-intro-size);
 
     span {
@@ -168,15 +220,20 @@ nav {
       background-clip: text;
       -webkit-background-clip: text;
     }
+
+    padding-bottom: 1rem;
   }
 
   p {
     font-size: var(--header-paragraph-size);
+    font-family: 'Poppins', sans-serif;
+    line-height: 2rem;
   }
 
   #smallText {
     color: var(--header-smalltext-colour);
     font-size: var(--header-smalltext-size);
+    font-family: 'Poppins', sans-serif;
   }
 
   #introductionButtons {
@@ -184,6 +241,8 @@ nav {
     flex-direction: row;
     gap: 10px;
     justify-content: left;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
 
     > * {
       padding: 0.6rem;
@@ -191,7 +250,7 @@ nav {
       outline: white solid thin;
 
       border-radius: 0.7rem;
-      font-size: 1.2rem;
+      font-size: 1rem;
 
       text-decoration: none;
       color: white;
@@ -254,6 +313,7 @@ nav {
   display: flex;
   width: 75svw;
   flex-direction: column;
+  flex-wrap: wrap;
 
   align-items: center;
   text-align: left;
@@ -261,15 +321,17 @@ nav {
   margin: auto;
 
   article {
+    display: flex;
+    width: 60vw;
     padding: 1vh 0vw 1vh 0vw;
-    background-color: #08005b42;
+    background-color: #0c065357;
     border: thin solid white;
     border-radius: 1.5rem;
 
     margin-top: 5svh;
 
     &.inProgressProject {
-      border: 2px dashed #000dc55f;
+      border: 4px dashed #1b17ff5f;
     }
 
     div {
@@ -283,17 +345,22 @@ nav {
 
     h3 {
       font-size: 1.7rem;
-      color: rgb(193, 9, 199);
+      color: rgb(17, 206, 32);
     }
 
     h4 {
       font-size: 1.1rem;
       margin-bottom: 1svh;
+      font-weight: 700;
+    }
+
+    a {
+      color: white;
     }
 
     hr {
       border: thin dashed;
-      width: 110%;
+      width: 100%;
     }
   }
 
@@ -302,6 +369,7 @@ nav {
 
     flex-direction: row;
     margin: 1svh 0 1svh 0;
+    width: 75%;
 
     span {
       margin-right: 1svw;
@@ -365,4 +433,13 @@ nav {
       gap: 0px;
     }
   }
+}
+
+
+
+
+#doc {
+  width: 100vw;
+  height: 100vh;
+  margin-top: 1vh;
 }
